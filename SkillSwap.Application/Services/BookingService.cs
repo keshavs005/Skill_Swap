@@ -34,12 +34,19 @@ public sealed class BookingService(ISkillSwapRepository repository) : IBookingSe
         if (wallet.AvailableCredits < booking.CreditCost) throw new BusinessRuleException("The learner does not have enough available SkillCredits.");
         if (await repository.HasScheduleConflictAsync(booking.SkillListing.TeacherId, booking.StartTime, booking.EndTime, booking.Id, cancellationToken) || await repository.HasScheduleConflictAsync(booking.LearnerId, booking.StartTime, booking.EndTime, booking.Id, cancellationToken))
             throw new BusinessRuleException("The selected time conflicts with another confirmed session.");
-        await using var transaction = await repository.BeginTransactionAsync(cancellationToken);
         wallet.AvailableCredits -= booking.CreditCost;
         wallet.ReservedCredits += booking.CreditCost;
         booking.Status = BookingStatus.Confirmed;
+        await repository.AddCreditTransactionAsync(
+            new CreditTransaction
+            {
+                BookingId = booking.Id,
+                FromWalletId = wallet.Id,
+                Amount = booking.CreditCost,
+                TransactionType = CreditTransactionType.Reservation
+            },
+            cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);
-        await transaction.DisposeAsync();
         return ToDto(booking);
     }
 
@@ -56,6 +63,15 @@ public sealed class BookingService(ISkillSwapRepository repository) : IBookingSe
             var wallet = await repository.FindWalletAsync(booking.LearnerId, cancellationToken) ?? throw new BusinessRuleException("Learner wallet was not found.");
             wallet.ReservedCredits -= booking.CreditCost;
             wallet.AvailableCredits += booking.CreditCost;
+            await repository.AddCreditTransactionAsync(
+                new CreditTransaction
+                {
+                    BookingId = booking.Id,
+                    ToWalletId = wallet.Id,
+                    Amount = booking.CreditCost,
+                    TransactionType = CreditTransactionType.Release
+                },
+                cancellationToken);
         }
         booking.Status = BookingStatus.Cancelled;
         await repository.SaveChangesAsync(cancellationToken);
@@ -81,6 +97,16 @@ public sealed class BookingService(ISkillSwapRepository repository) : IBookingSe
         var teacherWallet = await repository.FindWalletAsync(booking.SkillListing.TeacherId, cancellationToken) ?? throw new BusinessRuleException("Teacher wallet was not found.");
         learnerWallet.ReservedCredits -= booking.CreditCost;
         teacherWallet.AvailableCredits += booking.CreditCost;
+        await repository.AddCreditTransactionAsync(
+            new CreditTransaction
+            {
+                BookingId = booking.Id,
+                FromWalletId = learnerWallet.Id,
+                ToWalletId = teacherWallet.Id,
+                Amount = booking.CreditCost,
+                TransactionType = CreditTransactionType.CompletedTransfer
+            },
+            cancellationToken);
         booking.Status = BookingStatus.Completed;
         await repository.SaveChangesAsync(cancellationToken);
         return ToDto(booking);

@@ -18,6 +18,10 @@ public sealed class SkillSwapDbContext(DbContextOptions<SkillSwapDbContext> opti
         modelBuilder.Entity<UserProfile>().HasIndex(x => x.Email).IsUnique();
         modelBuilder.Entity<Wallet>().HasIndex(x => x.UserProfileId).IsUnique();
         modelBuilder.Entity<Review>().HasIndex(x => new { x.BookingId, x.ReviewerId }).IsUnique();
+        modelBuilder.Entity<CreditTransaction>()
+            .HasIndex(x => new { x.BookingId, x.TransactionType })
+            .IsUnique()
+            .HasFilter("[BookingId] IS NOT NULL");
         modelBuilder.Entity<Wallet>().Property(x => x.RowVersion).IsRowVersion();
         modelBuilder.Entity<Wallet>().Property(x => x.AvailableCredits).HasPrecision(18, 2);
         modelBuilder.Entity<Wallet>().Property(x => x.ReservedCredits).HasPrecision(18, 2);
