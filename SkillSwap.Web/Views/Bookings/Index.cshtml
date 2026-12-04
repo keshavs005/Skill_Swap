@@ -1,0 +1,23 @@
+﻿@using SkillSwap.Web.Models
+@model MyBookingsViewModel
+@{
+    ViewData["Title"] = "My bookings";
+}
+
+<h1 class="mb-4">My bookings</h1>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+@if (Model.LoadError is not null)
+{
+    <div class="alert alert-warning">@Model.LoadError</div>
+}
+
+@await Html.PartialAsync("_BookingTable", new BookingTableModel("Sessions I'm learning", Model.Learning, false))
+@await Html.PartialAsync("_BookingTable", new BookingTableModel("Sessions I'm teaching", Model.Teaching, true))

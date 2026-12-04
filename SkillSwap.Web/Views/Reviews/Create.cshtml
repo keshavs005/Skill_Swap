@@ -1,0 +1,34 @@
+@model SkillSwap.Web.Models.ReviewFormViewModel
+@{
+	ViewData["Title"] = "Leave a review";
+}
+
+<h1 class="mb-4">Leave a review</h1>
+
+<form asp-action="Create" method="post" class="col-lg-8">
+	@Html.AntiForgeryToken()
+	<input asp-for="BookingId" type="hidden" />
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<div class="mb-3">
+		<label asp-for="Rating" class="form-label">Rating</label>
+		<select asp-for="Rating" class="form-select">
+			<option value="">Choose a rating</option>
+			@for (var rating = 1; rating <= 5; rating++)
+			{
+				<option value="@rating">@rating</option>
+			}
+		</select>
+		<span asp-validation-for="Rating" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Comment" class="form-label"></label>
+		<textarea asp-for="Comment" class="form-control" rows="5"></textarea>
+		<span asp-validation-for="Comment" class="text-danger"></span>
+	</div>
+	<button type="submit" class="btn btn-primary">Submit review</button>
+	<a asp-controller="Bookings" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

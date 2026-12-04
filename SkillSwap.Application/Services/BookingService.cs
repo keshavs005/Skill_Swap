@@ -34,12 +34,10 @@ public sealed class BookingService(ISkillSwapRepository repository) : IBookingSe
         if (wallet.AvailableCredits < booking.CreditCost) throw new BusinessRuleException("The learner does not have enough available SkillCredits.");
         if (await repository.HasScheduleConflictAsync(booking.SkillListing.TeacherId, booking.StartTime, booking.EndTime, booking.Id, cancellationToken) || await repository.HasScheduleConflictAsync(booking.LearnerId, booking.StartTime, booking.EndTime, booking.Id, cancellationToken))
             throw new BusinessRuleException("The selected time conflicts with another confirmed session.");
-        await using var transaction = await repository.BeginTransactionAsync(cancellationToken);
         wallet.AvailableCredits -= booking.CreditCost;
         wallet.ReservedCredits += booking.CreditCost;
         booking.Status = BookingStatus.Confirmed;
         await repository.SaveChangesAsync(cancellationToken);
-        await transaction.DisposeAsync();
         return ToDto(booking);
     }
 

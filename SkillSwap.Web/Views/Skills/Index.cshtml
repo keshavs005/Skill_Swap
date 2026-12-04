@@ -5,6 +5,11 @@
 	<p class="eyebrow">LEARN FROM EACH OTHER</p>
 	<h1>Explore skills</h1>
 	<p>Find a peer who can help you grow, using SkillCredits instead of money.</p>
+	@if (TempData["Success"] is string success)
+	{
+		<div class="alert alert-success">@success</div>
+	}
+	<a asp-action="Create" class="btn btn-primary">Share a skill</a>
 </section>
 
 <form method="get" class="row g-2 mb-4">
