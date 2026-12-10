@@ -57,15 +57,12 @@ else
         <tbody>
             @foreach (var t in Model.Transactions)
             {
-                var incoming = t.ToWalletId == w.Id && t.FromWalletId != w.Id;
-                var outgoing = t.FromWalletId == w.Id && t.ToWalletId != w.Id;
-                var sign = incoming ? "+" : outgoing ? "−" : "";
-                var css = incoming ? "text-success" : outgoing ? "text-danger" : "";
+                var info = t.DescribeFor(w.Id);
                 <tr>
-                    <td>@t.CreatedAt.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</td>
-                    <td>@t.TypeName</td>
+                    <td>@DateTime.SpecifyKind(t.CreatedAt, DateTimeKind.Utc).ToLocalTime().ToString("MMM d, yyyy h:mm tt")</td>
+                    <td>@info.Label</td>
                     <td>@(t.BookingId is int b ? $"#{b}" : "—")</td>
-                    <td class="text-end @css">@sign@t.Amount.ToString("0.##")</td>
+                    <td class="text-end @info.Css">@info.AmountText</td>
                 </tr>
             }
         </tbody>

@@ -13,6 +13,7 @@ public interface ISkillSwapRepository
     Task<bool> HasScheduleConflictAsync(int userId, DateTime start, DateTime end, int? exceptBookingId = null, CancellationToken cancellationToken = default);
     Task<bool> HasReviewAsync(int bookingId, int reviewerId, CancellationToken cancellationToken = default);
     Task AddBookingAsync(Booking booking, CancellationToken cancellationToken = default);
+    Task AddCreditTransactionAsync(CreditTransaction transaction, CancellationToken cancellationToken = default);
     Task AddReviewAsync(Review review, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
     Task<IAsyncDisposable> BeginTransactionAsync(CancellationToken cancellationToken = default);

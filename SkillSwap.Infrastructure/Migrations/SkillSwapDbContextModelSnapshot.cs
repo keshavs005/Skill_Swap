@@ -90,11 +90,13 @@ namespace SkillSwap.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BookingId");
-
                     b.HasIndex("FromWalletId");
 
                     b.HasIndex("ToWalletId");
+
+                    b.HasIndex("BookingId", "TransactionType")
+                        .IsUnique()
+                        .HasFilter("[BookingId] IS NOT NULL");
 
                     b.ToTable("CreditTransactions");
                 });

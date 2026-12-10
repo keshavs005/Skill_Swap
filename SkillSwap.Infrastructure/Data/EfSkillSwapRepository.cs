@@ -15,6 +15,7 @@ public sealed class EfSkillSwapRepository(SkillSwapDbContext db) : ISkillSwapRep
     public Task<bool> HasScheduleConflictAsync(int userId, DateTime start, DateTime end, int? exceptBookingId = null, CancellationToken ct = default) => db.Bookings.AnyAsync(x => (x.LearnerId == userId || x.SkillListing.TeacherId == userId) && x.Status == BookingStatus.Confirmed && (exceptBookingId == null || x.Id != exceptBookingId) && x.StartTime < end && start < x.EndTime, ct);
     public Task<bool> HasReviewAsync(int bookingId, int reviewerId, CancellationToken ct = default) => db.Reviews.AnyAsync(x => x.BookingId == bookingId && x.ReviewerId == reviewerId, ct);
     public Task AddBookingAsync(Booking booking, CancellationToken ct = default) { db.Bookings.Add(booking); return Task.CompletedTask; }
+    public Task AddCreditTransactionAsync(CreditTransaction transaction, CancellationToken ct = default) { db.CreditTransactions.Add(transaction); return Task.CompletedTask; }
     public Task AddReviewAsync(Review review, CancellationToken ct = default) { db.Reviews.Add(review); return Task.CompletedTask; }
     public Task SaveChangesAsync(CancellationToken ct = default) => db.SaveChangesAsync(ct);
     public async Task<IAsyncDisposable> BeginTransactionAsync(CancellationToken ct = default) => await db.Database.BeginTransactionAsync(ct);

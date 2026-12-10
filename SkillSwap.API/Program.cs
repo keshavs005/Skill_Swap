@@ -24,7 +24,16 @@ if (app.Environment.IsDevelopment())
 app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
 {
     var exception = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
+    var logger = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("SkillSwap.ExceptionHandler");
     context.Response.ContentType = "application/problem+json";
+    if (exception is DbUpdateConcurrencyException)
+    {
+        logger.LogWarning(exception, "Database concurrency conflict while processing {RequestPath}.", context.Request.Path);
+        context.Response.StatusCode = StatusCodes.Status409Conflict;
+        await context.Response.WriteAsJsonAsync(new { error = "The booking or credit balance changed while you were processing it. Refresh and try again." });
+        return;
+    }
+
     context.Response.StatusCode = exception is BusinessRuleException ? StatusCodes.Status400BadRequest : StatusCodes.Status500InternalServerError;
     await context.Response.WriteAsJsonAsync(new { error = exception is BusinessRuleException ? exception.Message : "An unexpected error occurred." });
 }));
