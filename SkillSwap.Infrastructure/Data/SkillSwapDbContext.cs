@@ -41,7 +41,7 @@ public sealed class SkillSwapDbContext(DbContextOptions<SkillSwapDbContext> opti
     {
         var users = Enumerable.Range(1, 6).Select(i => new UserProfile { Id = i, DisplayName = $"Student {i}", Email = $"student{i}@skillswap.demo", Bio = "A SkillSwap demo student.", CreatedAt = new DateTime(2025, 1, i, 0, 0, 0, DateTimeKind.Utc) }).ToArray();
         var categories = new[] { "Programming", "Music", "Design", "Languages", "Academic", "Wellness" }.Select((name, i) => new SkillCategory { Id = i + 1, Name = name, Description = $"{name} skills" }).ToArray();
-        var listings = Enumerable.Range(1, 12).Select(i => new SkillListing { Id = i, TeacherId = (i % 6) + 1, CategoryId = (i % 6) + 1, Title = new[] { "Python fundamentals", "Guitar basics", "Photoshop studio", "French conversation", "Statistics help", "Public speaking" }[(i - 1) % 6], Description = "A friendly one-hour peer learning session.", CreatedAt = new DateTime(2025, 1, 10 + i, 0, 0, 0, DateTimeKind.Utc) }).ToArray();
+        var listings = Enumerable.Range(1, 12).Select(i => new SkillListing { Id = i, TeacherId = (i % 6) + 1, CategoryId = ((i - 1) % 6) + 1, Title = new[] { "Python fundamentals", "Guitar basics", "Photoshop studio", "French conversation", "Statistics help", "Public speaking" }[(i - 1) % 6], Description = "A friendly one-hour peer learning session.", CreatedAt = new DateTime(2025, 1, 10 + i, 0, 0, 0, DateTimeKind.Utc) }).ToArray();
         modelBuilder.Entity<UserProfile>().HasData(users);
         modelBuilder.Entity<SkillCategory>().HasData(categories);
         modelBuilder.Entity<SkillListing>().HasData(listings);

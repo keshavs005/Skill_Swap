@@ -1,6 +1,100 @@
-@SkillSwap.API_HostAddress = http://localhost:5027
+@host = http://localhost:5027
 
-GET {{SkillSwap.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1 Completed (listing 1, teacher 2, learner 1)
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 1, "learnerId": 1, "startTime": "2026-12-14T15:00:00Z" }
 
 ###
+POST {{host}}/api/bookings/1/accept?teacherId=2
+
+###
+POST {{host}}/api/bookings/1/mark-delivered?teacherId=2
+
+###
+POST {{host}}/api/bookings/1/confirm-completion?learnerId=1
+
+### 2 Completed (listing 2, teacher 3, learner 1)
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 2, "learnerId": 1, "startTime": "2026-12-15T15:00:00Z" }
+
+###
+POST {{host}}/api/bookings/2/accept?teacherId=3
+
+###
+POST {{host}}/api/bookings/2/mark-delivered?teacherId=3
+
+###
+POST {{host}}/api/bookings/2/confirm-completion?learnerId=1
+
+### 3 Cancelled after acceptance (listing 3, teacher 4, learner 2)
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 3, "learnerId": 2, "startTime": "2026-12-16T15:00:00Z" }
+
+###
+POST {{host}}/api/bookings/3/accept?teacherId=4
+
+###
+POST {{host}}/api/bookings/3/cancel?userId=2
+
+### 4 Rejected (listing 4, teacher 5, learner 3)
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 4, "learnerId": 3, "startTime": "2026-12-17T15:00:00Z" }
+
+###
+POST {{host}}/api/bookings/4/reject?teacherId=5
+
+### 5 Pending (listing 5, teacher 6, learner 3)
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 5, "learnerId": 3, "startTime": "2026-12-18T15:00:00Z" }
+
+### 6 Confirmed (listing 6, teacher 1, learner 4)
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 6, "learnerId": 4, "startTime": "2026-12-19T15:00:00Z" }
+
+###
+POST {{host}}/api/bookings/6/accept?teacherId=1
+
+### 7 Awaiting confirmation (listing 1, teacher 2, learner 5)
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 1, "learnerId": 5, "startTime": "2026-12-20T15:00:00Z" }
+
+###
+POST {{host}}/api/bookings/7/accept?teacherId=2
+
+###
+POST {{host}}/api/bookings/7/mark-delivered?teacherId=2
+
+### Review for booking 1
+POST {{host}}/reviews
+Content-Type: application/json
+
+{ "bookingId": 1, "reviewerId": 1, "rating": 5, "comment": "Great session" }
+
+### REJECTED on purpose: teacher 2 books their own listing 1
+POST {{host}}/api/bookings
+Content-Type: application/json
+
+{ "skillListingId": 1, "learnerId": 2, "startTime": "2026-12-22T15:00:00Z" }
+
+### REJECTED on purpose: confirm booking 1 a second time (no double transfer)
+POST {{host}}/api/bookings/1/confirm-completion?learnerId=1
+
+### Wallet and transactions for student 1
+GET {{host}}/api/wallets/1
+
+###
+GET {{host}}/api/wallets/1/transactions

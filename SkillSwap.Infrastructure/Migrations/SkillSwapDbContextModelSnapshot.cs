@@ -17,7 +17,7 @@ namespace SkillSwap.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -233,7 +233,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CategoryId = 2,
+                            CategoryId = 1,
                             CreatedAt = new DateTime(2025, 1, 11, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -243,7 +243,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
-                            CategoryId = 3,
+                            CategoryId = 2,
                             CreatedAt = new DateTime(2025, 1, 12, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -253,7 +253,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 3,
-                            CategoryId = 4,
+                            CategoryId = 3,
                             CreatedAt = new DateTime(2025, 1, 13, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -263,7 +263,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
-                            CategoryId = 5,
+                            CategoryId = 4,
                             CreatedAt = new DateTime(2025, 1, 14, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -273,7 +273,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 5,
-                            CategoryId = 6,
+                            CategoryId = 5,
                             CreatedAt = new DateTime(2025, 1, 15, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -283,7 +283,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 6,
-                            CategoryId = 1,
+                            CategoryId = 6,
                             CreatedAt = new DateTime(2025, 1, 16, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -293,7 +293,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 7,
-                            CategoryId = 2,
+                            CategoryId = 1,
                             CreatedAt = new DateTime(2025, 1, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -303,7 +303,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 8,
-                            CategoryId = 3,
+                            CategoryId = 2,
                             CreatedAt = new DateTime(2025, 1, 18, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -313,7 +313,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 9,
-                            CategoryId = 4,
+                            CategoryId = 3,
                             CreatedAt = new DateTime(2025, 1, 19, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -323,7 +323,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 10,
-                            CategoryId = 5,
+                            CategoryId = 4,
                             CreatedAt = new DateTime(2025, 1, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -333,7 +333,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 11,
-                            CategoryId = 6,
+                            CategoryId = 5,
                             CreatedAt = new DateTime(2025, 1, 21, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
@@ -343,7 +343,7 @@ namespace SkillSwap.Infrastructure.Migrations
                         new
                         {
                             Id = 12,
-                            CategoryId = 1,
+                            CategoryId = 6,
                             CreatedAt = new DateTime(2025, 1, 22, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "A friendly one-hour peer learning session.",
                             IsActive = true,
