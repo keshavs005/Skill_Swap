@@ -1,13 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SkillSwap.Application.DTOs;
-using SkillSwap.Infrastructure.Data;
+using SkillSwap.Application.Interfaces;
 
 namespace SkillSwap.API.Controllers;
 
 [ApiController, Route("api/categories")]
-public sealed class CategoriesController(SkillSwapDbContext db) : ControllerBase
+public sealed class CategoriesController : ControllerBase
 {
+    private readonly ICategoryService _categoryService;
+
+    public CategoriesController(ICategoryService categoryService)
+    {
+        _categoryService = categoryService;
+    }
+
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<CategoryDto>>> Get(CancellationToken ct) => Ok(await db.SkillCategories.AsNoTracking().Select(x => new CategoryDto(x.Id, x.Name, x.Description)).ToListAsync(ct));
+    public async Task<ActionResult<IEnumerable<CategoryDto>>> Get(CancellationToken ct)
+    {
+        return Ok(await _categoryService.GetAllAsync(ct));
+    }
 }

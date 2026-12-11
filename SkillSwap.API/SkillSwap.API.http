@@ -98,3 +98,32 @@ GET {{host}}/api/wallets/1
 
 ###
 GET {{host}}/api/wallets/1/transactions
+### Rejected: category does not exist
+POST {{host}}/api/skills
+Content-Type: application/json
+
+{ "teacherId": 1, "categoryId": 999, "title": "Test", "description": "Test" }
+
+### Rejected: teacher does not exist
+POST {{host}}/api/skills
+Content-Type: application/json
+
+{ "teacherId": 999, "categoryId": 1, "title": "Test", "description": "Test" }
+
+### Rejected: teacher 2 already has an active "Python fundamentals" listing (seed data)
+POST {{host}}/api/skills
+Content-Type: application/json
+
+{ "teacherId": 2, "categoryId": 1, "title": "  Python fundamentals  ", "description": "Duplicate title check" }
+
+### Created: valid listing returns 201 with the new id
+POST {{host}}/api/skills
+Content-Type: application/json
+
+{ "teacherId": 1, "categoryId": 2, "title": "Ukulele for beginners", "description": "Chords and strumming in one hour." }
+
+### Profile returns a DTO (no JSON cycle)
+GET {{host}}/api/profiles/1
+
+### Dashboard for student 1
+GET {{host}}/api/dashboard/1

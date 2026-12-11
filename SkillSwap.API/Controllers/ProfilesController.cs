@@ -1,12 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using SkillSwap.Infrastructure.Data;
+using SkillSwap.Application.Interfaces;
 
 namespace SkillSwap.API.Controllers;
 
 [ApiController, Route("api/profiles")]
-public sealed class ProfilesController(SkillSwapDbContext db) : ControllerBase
+public sealed class ProfilesController : ControllerBase
 {
+    private readonly IProfileService _profileService;
+
+    public ProfilesController(IProfileService profileService)
+    {
+        _profileService = profileService;
+    }
+
     [HttpGet("{id:int}")]
-    public async Task<IActionResult> Get(int id, CancellationToken ct) => (await db.UserProfiles.AsNoTracking().Include(x => x.SkillListings).SingleOrDefaultAsync(x => x.Id == id, ct)) is { } user ? Ok(user) : NotFound();
+    public async Task<IActionResult> Get(int id, CancellationToken ct)
+    {
+        var profile = await _profileService.GetAsync(id, ct);
+        return profile is null ? NotFound() : Ok(profile);
+    }
 }
