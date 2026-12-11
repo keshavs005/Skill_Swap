@@ -7,5 +7,5 @@ JOIN SkillListings s ON s.Id = b.SkillListingId
 JOIN UserProfiles t ON t.Id = s.TeacherId
 JOIN UserProfiles l ON l.Id = b.LearnerId
 WHERE b.CreatedAt >= @StartDate AND b.CreatedAt < DATEADD(day, 1, @EndDate)
-  AND (@Status = -1 OR b.Status = @Status)
+  AND b.Status IN (@Status)
 ORDER BY StatusName, b.StartTime;
